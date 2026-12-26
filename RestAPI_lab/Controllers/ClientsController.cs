@@ -1,12 +1,13 @@
-﻿using BankDepositsApi.Data;
+﻿using Microsoft.AspNetCore.Mvc;
 using BankDepositsApi.Models;
 using BankDepositsApi.Models.Abstractions;
-using BankDepositsApi.Models.Services;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Mvc;
+using BankDepositsApi.Data;
+using BankDepositsApi.Models;
 
 namespace RestAPI.Controllers;
 
+[Authorize]
 [ApiController]
 [Route("api/[controller]")]
 public class ClientsController : ControllerBase
@@ -25,16 +26,7 @@ public class ClientsController : ControllerBase
         return Ok(clients);
     }
 
-    [HttpPost]
-    public IActionResult Create(Client client)
-    {
-        var success = _clientsService.Create(client);
-        if (!success) return BadRequest("Не удалось создать клиента");
-        return CreatedAtAction(nameof(Get), new { id = client.Id }, client);
-    }
-
-
-    [HttpGet("{id:int}")]
+    [HttpGet("{id}")]
     public async Task<ActionResult<Client>> Get(int id)
     {
         var client = await _clientsService.Get(id);
@@ -42,20 +34,19 @@ public class ClientsController : ControllerBase
         return Ok(client);
     }
 
-    [HttpPut]
-    public IActionResult Update(Client client)
+    [HttpPut("{id}")]
+    public IActionResult Update(int id, Client client)
     {
-        var success = _clientsService.Update(client);
+        var success = _clientsService.Update(id, client);
         if (!success) return BadRequest("Не удалось обновить данные клиента");
         return NoContent();
     }
 
-    [HttpDelete("{id:int}")]
-    public IActionResult Delete([FromRoute] int id)
+    [HttpDelete("{id}")]
+    public IActionResult Delete(int id)
     {
         var success = _clientsService.Delete(id);
         if (!success) return NotFound("Клиент не найден");
         return NoContent();
     }
-
 }

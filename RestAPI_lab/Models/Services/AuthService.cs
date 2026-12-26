@@ -14,7 +14,7 @@ namespace BankDepositsApi.Models.Services
 
         public Client? Login(string login, string password)
         {
-            var client = _db.Clients.FirstOrDefault(x => x.Login == login && x.PassportNumber == password);
+            var client = _db.Clients.FirstOrDefault(x => x.Login == login && x.Password == password);
             return client;
         }
 

@@ -5,9 +5,7 @@ namespace BankDepositsApi.Data;
 
 public class BankDbContext : DbContext
 {
-    public BankDbContext(DbContextOptions<BankDbContext> options) : base(options) {
-        Database.EnsureCreated();
-    }
+    public BankDbContext(DbContextOptions<BankDbContext> options) : base(options) { }
 
     public DbSet<Deposit> Deposits { get; set; } = null!;
     public DbSet<Client> Clients { get; set; } = null!;

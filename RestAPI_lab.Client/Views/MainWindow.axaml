@@ -1,0 +1,159 @@
+<Window xmlns="https://github.com/avaloniaui"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:vm="using:BankDesktopClient.ViewModels"
+        x:Class="BankDesktopClient.Views.MainWindow"
+        x:DataType="vm:MainWindowViewModel"
+        Title="Bank Deposits Client — Avalonia"
+        Width="1180" Height="760"
+        MinWidth="900" MinHeight="600">
+
+  <Grid RowDefinitions="Auto,Auto,*,Auto" Margin="12" RowSpacing="10">
+
+    <!-- Адрес сервера -->
+    <Border Grid.Row="0" Background="#F3F4F6" CornerRadius="8" Padding="12">
+      <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+        <TextBlock Text="Адрес API:" VerticalAlignment="Center" FontWeight="SemiBold" />
+        <TextBox Text="{Binding BaseUrl}" Width="300" Watermark="https://localhost:7056/" />
+        <TextBlock Text="Профиль https в launchSettings.json: https://localhost:7056, http://localhost:5154"
+                   Foreground="#6B7280" VerticalAlignment="Center" />
+      </StackPanel>
+    </Border>
+
+    <!-- Авторизация и регистрация -->
+    <Border Grid.Row="1" BorderBrush="#D1D5DB" BorderThickness="1" CornerRadius="8" Padding="12">
+      <Grid ColumnDefinitions="Auto,Auto" ColumnSpacing="24">
+        <!-- Вход -->
+        <StackPanel Grid.Column="0" Spacing="8">
+          <TextBlock Text="Вход (JWT)" FontWeight="Bold" FontSize="15" />
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <TextBox Text="{Binding Login}" Width="170" Watermark="Логин" />
+            <TextBox Text="{Binding Password}" Width="170" Watermark="Пароль" PasswordChar="*" />
+          </StackPanel>
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <Button Content="Войти" Command="{Binding LoginCommand}" IsDefault="True" Padding="18,6" />
+            <Button Content="Выйти" Command="{Binding LogoutCommand}" Padding="18,6" />
+          </StackPanel>
+          <TextBlock Text="{Binding CurrentUserName, StringFormat='Текущий пользователь: {0}', TargetNullValue='Вы не авторизованы'}"
+                     FontSize="12" Foreground="#4B5563" />
+        </StackPanel>
+
+        <!-- Регистрация -->
+        <StackPanel Grid.Column="1" Spacing="8">
+          <TextBlock Text="Регистрация нового клиента (использует Логин и Пароль слева)" FontWeight="Bold" FontSize="15" />
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <TextBox Text="{Binding RegFullName}" Width="220" Watermark="ФИО" />
+            <TextBox Text="{Binding RegPassport}" Width="150" Watermark="Номер паспорта" />
+            <TextBox Text="{Binding RegPhone}" Width="150" Watermark="Телефон" />
+          </StackPanel>
+          <StackPanel Orientation="Horizontal" Spacing="8">
+            <TextBox Text="{Binding RegAddress}" Width="528" Watermark="Адрес" />
+            <Button Content="Зарегистрироваться" Command="{Binding RegisterCommand}" Padding="18,6" />
+          </StackPanel>
+        </StackPanel>
+      </Grid>
+    </Border>
+
+    <!-- Основные вкладки -->
+    <TabControl Grid.Row="2">
+
+      <!-- Клиенты -->
+      <TabItem Header="Клиенты">
+        <Grid RowDefinitions="Auto,*" Margin="8" RowSpacing="8">
+          <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="8" VerticalAlignment="Center">
+            <Button Content="Обновить список" Command="{Binding LoadClientsCommand}" />
+            <TextBox Text="{Binding ClientSearchId}" Width="110" Watermark="Id клиента" />
+            <Button Content="Найти по Id" Command="{Binding FindClientCommand}" />
+            <Button Content="Сохранить выбранного" Command="{Binding SaveClientCommand}" />
+            <Button Content="Удалить выбранного" Command="{Binding DeleteClientCommand}" />
+          </StackPanel>
+
+          <DataGrid Grid.Row="1" ItemsSource="{Binding Clients}"
+                    SelectedItem="{Binding SelectedClient}"
+                    AutoGenerateColumns="False" IsReadOnly="False"
+                    CanUserReorderColumns="False" GridLinesVisibility="Horizontal">
+            <DataGrid.Columns>
+              <DataGridTextColumn Header="Id" Binding="{Binding Id}" IsReadOnly="True" Width="55" />
+              <DataGridTextColumn Header="ФИО" Binding="{Binding FullName}" Width="2*" />
+              <DataGridTextColumn Header="Паспорт" Binding="{Binding PassportNumber}" Width="120" />
+              <DataGridTextColumn Header="Адрес" Binding="{Binding Address}" Width="2*" />
+              <DataGridTextColumn Header="Телефон" Binding="{Binding Phone}" Width="120" />
+              <DataGridTextColumn Header="Логин" Binding="{Binding Login}" Width="110" />
+            </DataGrid.Columns>
+          </DataGrid>
+        </Grid>
+      </TabItem>
+
+      <!-- Вклады -->
+      <TabItem Header="Виды вкладов">
+        <Grid RowDefinitions="Auto,*,Auto" Margin="8" RowSpacing="10">
+          <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="8">
+            <Button Content="Обновить список" Command="{Binding LoadDepositsCommand}" />
+            <Button Content="Удалить выбранный" Command="{Binding DeleteDepositCommand}" />
+          </StackPanel>
+
+          <DataGrid Grid.Row="1" ItemsSource="{Binding Deposits}"
+                    SelectedItem="{Binding SelectedDeposit}"
+                    AutoGenerateColumns="False" IsReadOnly="True" GridLinesVisibility="Horizontal">
+            <DataGrid.Columns>
+              <DataGridTextColumn Header="Id" Binding="{Binding Id}" Width="80" />
+              <DataGridTextColumn Header="Наименование" Binding="{Binding Name}" Width="3*" />
+              <DataGridTextColumn Header="Срок (мес.)" Binding="{Binding TermMonths}" Width="*" />
+              <DataGridTextColumn Header="Ставка (%)" Binding="{Binding InterestRate}" Width="*" />
+            </DataGrid.Columns>
+          </DataGrid>
+
+          <Border Grid.Row="2" Background="#F9FAFB" Padding="12" CornerRadius="8">
+            <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+              <TextBlock Text="Новый вид вклада:" VerticalAlignment="Center" FontWeight="SemiBold" />
+              <TextBox Text="{Binding NewDepositName}" Width="280" Watermark="Наименование" />
+              <TextBox Text="{Binding NewDepositTerm}" Width="100" Watermark="Срок, мес." />
+              <TextBox Text="{Binding NewDepositRate}" Width="100" Watermark="Ставка %" />
+              <Button Content="Создать вклад" Command="{Binding CreateDepositCommand}" />
+            </StackPanel>
+          </Border>
+        </Grid>
+      </TabItem>
+
+      <!-- Счета -->
+      <TabItem Header="Счета клиентов">
+        <Grid RowDefinitions="Auto,*,Auto" Margin="8" RowSpacing="10">
+          <StackPanel Grid.Row="0" Orientation="Horizontal" Spacing="8">
+            <Button Content="Обновить список" Command="{Binding LoadAccountsCommand}" />
+            <Button Content="Удалить выбранный счёт" Command="{Binding DeleteAccountCommand}" />
+          </StackPanel>
+
+          <DataGrid Grid.Row="1" ItemsSource="{Binding Accounts}"
+                    SelectedItem="{Binding SelectedAccount}"
+                    AutoGenerateColumns="False" IsReadOnly="True" GridLinesVisibility="Horizontal">
+            <DataGrid.Columns>
+              <DataGridTextColumn Header="Номер счёта" Binding="{Binding AccountNumber}" Width="*" />
+              <DataGridTextColumn Header="Клиент" Binding="{Binding ClientDisplay}" Width="2*" />
+              <DataGridTextColumn Header="Вклад" Binding="{Binding DepositDisplay}" Width="2*" />
+              <DataGridTextColumn Header="Дата открытия" Binding="{Binding OpenDate, StringFormat='dd.MM.yyyy'}" Width="*" />
+              <DataGridTextColumn Header="Сумма" Binding="{Binding Amount}" Width="*" />
+            </DataGrid.Columns>
+          </DataGrid>
+
+          <Border Grid.Row="2" Background="#F9FAFB" Padding="12" CornerRadius="8">
+            <StackPanel Orientation="Horizontal" Spacing="10" VerticalAlignment="Center">
+              <TextBlock Text="Открыть счёт:" VerticalAlignment="Center" FontWeight="SemiBold" />
+              <TextBox Text="{Binding NewAccountNumber}" Width="180" Watermark="Номер счёта" />
+              <TextBox Text="{Binding NewAccountClientId}" Width="100" Watermark="Id клиента" />
+              <TextBox Text="{Binding NewAccountDepositId}" Width="110" Watermark="Id вклада" />
+              <TextBox Text="{Binding NewAccountAmount}" Width="120" Watermark="Сумма" />
+              <Button Content="Открыть счёт" Command="{Binding CreateAccountCommand}" />
+            </StackPanel>
+          </Border>
+        </Grid>
+      </TabItem>
+    </TabControl>
+
+    <!-- Статусная строка -->
+    <Border Grid.Row="3" Background="#EEF2FF" CornerRadius="6" Padding="10,6">
+      <StackPanel Orientation="Horizontal" Spacing="12">
+        <ProgressBar IsIndeterminate="True" IsVisible="{Binding IsBusy}" Width="80" Height="14" VerticalAlignment="Center" />
+        <TextBlock Text="{Binding StatusMessage}" TextWrapping="Wrap" VerticalAlignment="Center" />
+      </StackPanel>
+    </Border>
+  </Grid>
+</Window>

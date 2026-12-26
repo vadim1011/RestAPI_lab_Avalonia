@@ -1,3 +1,4 @@
 <Solution>
   <Project Path="RestAPI_lab/RestAPI_lab.csproj" />
+  <Project Path="RestAPI_lab.Client/RestAPI_lab.Client.csproj" />
 </Solution>

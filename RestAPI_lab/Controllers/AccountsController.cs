@@ -7,6 +7,7 @@ using BankDepositsApi.Models.Abstractions;
 
 namespace RestAPI.Controllers;
 
+[Authorize]
 [ApiController]
 [Route("api/[controller]")]
 public class ClientAccountsController : ControllerBase

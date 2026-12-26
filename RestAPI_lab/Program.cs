@@ -37,7 +37,7 @@ builder.Services.AddDbContext<BankDbContext>(opt =>
 builder.Services.AddScoped<AuthService, AuthService>();
 builder.Services.AddScoped<ICommonService<Client, int>, ClientsService>();
 builder.Services.AddScoped<ICommonService<Deposit, int>, DepositsService>();
-builder.Services.AddScoped<ICommonService<Account, int>, ClientAccountsService>();
+builder.Services.AddScoped<ICommonService<Account, string>, ClientAccountsService>();
 
 builder.Services.AddCors();
 

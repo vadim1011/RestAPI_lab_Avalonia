@@ -5,6 +5,7 @@ using BankDepositsApi.Models.Abstractions;
 
 namespace BankDepositsApi.Controllers;
 
+[Authorize]
 [ApiController]
 [Route("api/[controller]")]
 public class DepositsController : ControllerBase

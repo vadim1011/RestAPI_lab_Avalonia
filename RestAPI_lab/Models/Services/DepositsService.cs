@@ -20,8 +20,10 @@ public class DepositsService : ICommonService<Deposit, int>
         return _db.SaveChanges() > 0;
     }
 
-    public bool Update(Deposit model)
-    { 
+    public bool Update(int id, Deposit model)
+    {
+        if (id != model.Id) return false;
+
         _db.Entry(model).State = EntityState.Modified;
         try
         {

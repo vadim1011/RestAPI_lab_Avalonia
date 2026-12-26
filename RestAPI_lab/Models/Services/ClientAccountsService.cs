@@ -5,7 +5,7 @@ using BankDepositsApi.Models.Abstractions;
 
 namespace BankDepositsApi.Models.Services;
 
-public class ClientAccountsService : ICommonService<Account, int>
+public class ClientAccountsService : ICommonService<Account, string>
 {
     private readonly BankDbContext _db;
 
@@ -25,8 +25,10 @@ public class ClientAccountsService : ICommonService<Account, int>
         return _db.SaveChanges() > 0;
     }
 
-    public bool Update(Account model)
+    public bool Update(string id, Account model)
     {
+        if (id != model.AccountNumber) return false;
+
         _db.Entry(model).State = EntityState.Modified;
         try
         {
@@ -38,7 +40,7 @@ public class ClientAccountsService : ICommonService<Account, int>
         }
     }
 
-    public bool Delete(int id)
+    public bool Delete(string id)
     {
         var account = _db.Accounts.Find(id);
         if (account == null) return false;
@@ -47,7 +49,7 @@ public class ClientAccountsService : ICommonService<Account, int>
         return _db.SaveChanges() > 0;
     }
 
-    public async Task<Account> Get(int id)
+    public async Task<Account> Get(string id)
     {
         var account = await _db.Accounts
             .Include(a => a.Client)

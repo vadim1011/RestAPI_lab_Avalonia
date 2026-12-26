@@ -21,8 +21,10 @@ public class ClientsService : ICommonService<Client, int>
         return _db.SaveChanges() > 0;
     }
 
-    public bool Update(Client model)
+    public bool Update(int id, Client model)
     {
+        if (id != model.Id) return false;
+
         _db.Entry(model).State = EntityState.Modified;
         try
         {
